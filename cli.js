@@ -13,7 +13,7 @@ if (argv.help) {
     '--port <port>         The port to listen on (default: 9200)',
     '--path <path>         The path to use for the LevelDB store (Your project folder)',
     '',
-    'Report bugs at github.com/marconi1992/algolite/issues'
+    'Report bugs at github.com/drylikov/algolite/issues'
   ].join('\n'))
 } else {
   const app = require('./')
