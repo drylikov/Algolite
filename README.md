@@ -8,52 +8,70 @@
 
 An Implementation of [Algolia](https://www.algolia.com/) to emulate its REST API on your local machine or CI environments in order to speed up your development and testing cycles.
 
+> Lightweight local Algolia REST API emulator for fast development, offline work, and CI testing.
+
+[algolite.png]
+
 ## Installation
 
-```
-npm run -g algolite
-```
-
-## Example
-
-```
-$ algolite --help
-
-Usage: algolite [--port <port>] [--path <path>]
-
-An Algolia REST API Implementation
-
-Options:
---help                Display this help message and exit
---port <port>         The port to listen on (default: 9200)
---path <path>         The path to use for the LevelDB store (Your project folder)
+```bash
+npm install -g @drylikov/algolite
 ```
 
-Once running any algolia client can be used.
+## CLI Usage
 
-```javascript
-
-const client = algoliasearch('app-id', 'api-key', {
-  hosts: [{
-    protocol: 'http',
-    url: 'localhost:9200'
-  }]
-})
-
-const index = client.initIndex('entries');
-
-await index.addObject({
-  title: 'Algolia 2019',
-  contentType: 'events'
-})
-
-const result = await index.search('Algolia')
+```bash
+algolite [--port <port>] [--path <path>]
 ```
 
-## Docker Image
 
+| Option | Description |
+| --- | --- |
+| `--help` | Display help message and exit |
+| `--port <port>` | Port to listen on (default: `9200`) |
+| `--path <path>` | Directory for the LevelDB store (default: current working directory) |
+
+## Programmatic Usage
+
+Use any `algoliasearch`-compatible client pointed at your local Algolite instance:
+
+```js
+const algoliasearch = require('algoliasearch');
+
+const client = algoliasearch('APP_ID', 'API_KEY', {
+  hosts: [{ protocol: 'http', url: 'localhost:9200' }]
+});
+
+const index = client.initIndex('my_index');
+await index.saveObject({ objectID: '1', name: 'Sample item' });
+const result = await index.search('Sample');
 ```
-docker run --rm -p 9200:9200 --name algolite drylikov/algolite:0.1.1
+
+## Supported Endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `POST` | `/1/indexes/:indexName/query` | Search an index with `query`, `filters`, or `facetFilters` |
+| `POST` | `/1/indexes/:indexName` | Add a new object with generated `objectID` |
+| `PUT` | `/1/indexes/:indexName/:objectID` | Create or replace an object by `objectID` |
+| `GET` | `/1/indexes/:indexName/:objectID` | Retrieve an object by `objectID` |
+| `DELETE` | `/1/indexes/:indexName/:objectID` | Delete an object by `objectID` |
+| `POST` | `/1/indexes/:indexName/batch` | Batch `updateObject` / `deleteObject` operations |
+| `POST` | `/1/indexes/:indexName/deleteByQuery` | Delete matching objects by `facetFilters` |
+| `POST` | `/1/indexes/:indexName/clear` | Clear an entire index |
+| `POST` | `/1/indexes/:indexName/browse` | Paginate through all objects in an index |
+
+## Docker
+
+```bash
+docker run --rm -p 9200:9200 -v $(pwd):/algolite/.algolite drylikov/algolite
+```
+
+## Development
+
+```bash
+npm run check   # Syntax check index.js and cli.js
+npm test        # Run Jest test suite
 ```
 
 
