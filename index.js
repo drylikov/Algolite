@@ -3,7 +3,7 @@ const querystring = require('querystring')
 const parseAlgoliaSQL = require('./src/parseAlgoliaSQL')
 const { getIndex, existIndex, resetIndex } = require('./src/indexes')
 
-const { v4 } = require('uuid')
+const v4 = require('uuid/v4')
 
 const createServer = (options) => {
   const path = options.path || process.cwd()
@@ -160,8 +160,8 @@ const createServer = (options) => {
       await db.DELETE([objectID])
     } catch (error) {
       if (!error.notFound) {
-        res.status(500).end()
-      }
+     return res.status(500).end()
+   }
     }
 
     return res.status(200).json({
