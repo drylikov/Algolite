@@ -1,12 +1,12 @@
 {
-  "name": "@zeit/algolite",
+  "name": "@drylikov/algolite",
   "version": "0.3.0",
   "main": "index.js",
   "bin": "cli.js",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git@github.com:marconi1992/algolite.git"
+    "url": "git@github.com:drylikov/algolite.git"
   },
   "scripts": {
     "generate:dsl-parser": "pegjs -o algoliaDSLParser.js algoliaDSL.pegjs",
