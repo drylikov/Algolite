@@ -8,9 +8,6 @@
 
 An Implementation of [Algolia](https://www.algolia.com/) to emulate its REST API on your local machine or CI environments in order to speed up your development and testing cycles.
 
-> Lightweight local Algolia REST API emulator for fast development, offline work, and CI testing.
-
-[algolite.png]
 
 ## Installation
 
