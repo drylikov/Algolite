@@ -1,17 +1,34 @@
 {
   "name": "@drylikov/algolite",
   "version": "0.3.0",
+  "description": "Lightweight local Algolia REST API emulator for fast development and CI testing.",
   "main": "index.js",
   "bin": "cli.js",
+  "author": "Denis Rylikov",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git@github.com:drylikov/algolite.git"
+    "url": "https://github.com/drylikov/Algolite.git"
   },
+  "bugs": {
+    "url": "https://github.com/drylikov/Algolite/issues"
+  },
+  "homepage": "https://github.com/drylikov/Algolite",
+  "keywords": [
+    "algolia",
+    "search",
+    "rest-api",
+    "emulator",
+    "mock-server",
+    "testing",
+    "cli"
+  ],
   "scripts": {
     "generate:dsl-parser": "pegjs -o algoliaDSLParser.js algoliaDSL.pegjs",
     "prestart:container": "npm i && npm run generate:dsl-parser",
-    "start:container": "node cli.js"
+    "start:container": "node cli.js",
+    "check": "node --check index.js && node --check cli.js",
+    "test": "jest"
   },
   "dependencies": {
     "express": "^4.16.4",
