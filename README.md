@@ -46,5 +46,5 @@ const result = await index.search('Algolia')
 ## Docker Image
 
 ```
-docker run --rm -p 9200:9200 --name algolite marconi1992/algolite:0.1.1
+docker run --rm -p 9200:9200 --name algolite drylikov/algolite:0.1.1
 ```
