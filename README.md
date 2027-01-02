@@ -2,6 +2,7 @@
 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<a href="https://github.com/drylikov/NextGram/actions/workflows/ci.yml"><img src="https://github.com/drylikov/NextGram/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 
 
 An Implementation of [Algolia](https://www.algolia.com/) to emulate its REST API on your local machine or CI environments in order to speed up your development and testing cycles.
